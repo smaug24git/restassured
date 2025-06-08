@@ -1,0 +1,35 @@
+package postRequestType;
+
+import static io.restassured.RestAssured.given;
+
+import java.io.File;
+import java.util.Random;
+
+import org.testng.annotations.Test;
+
+import io.restassured.http.ContentType;
+import pojoClass.ProjectPOJO;
+
+public class ViaPOJOclassTest {
+	
+	@Test
+public void postDatatoServer() {
+		
+		Random r= new Random();
+		int rNo=r.nextInt(5000);
+		
+		//creating an java object to pojo class
+		ProjectPOJO pobj= new ProjectPOJO("orangee", "Created",0, "sanu_"+rNo+"");
+		
+		
+		given()
+			.contentType(ContentType.JSON)
+			.body(pobj)
+		.when()
+			.post("http://49.249.28.218:8091/addProject")
+		.then()
+			.assertThat().statusCode(201)
+			.log().all();
+	}
+
+}
